@@ -22,6 +22,9 @@ const firstSentence = s => { s = String(s || '').replace(/\s+/g, ' ').trim(); co
 const _DB = (typeof EN_DB !== 'undefined') ? EN_DB : null;
 const DBP = (_DB && _DB.projectId) ? `projects/${_DB.projectId}/databases/(default)/documents` : '';
 const DBK = (_DB && _DB.apiKey) ? `?key=${_DB.apiKey}` : '';
+// Firebase-ийн дүрэм зөвхөн эможи хариу үйлдлийн нэрсийг зөвшөөрдөг тул тэр нэрсээр хадгална
+const FKEY = { a0: 'like', a1: 'love', a2: 'haha', a3: 'wow', a4: 'fire', up: 'check', down: 'sad' };
+const RKEY = Object.fromEntries(Object.entries(FKEY).map(([k, v]) => [v, k]));
 const Count = {
   async get(id) {
     const local = LS.get('en_cnt_' + id, {});
@@ -30,7 +33,7 @@ const Count = {
       const r = await fetch(`https://firestore.googleapis.com/v1/${DBP}/reactions/${id}${DBK}`);
       if (!r.ok) return local;
       const j = await r.json(), o = {};
-      for (const [k, f] of Object.entries(j.fields || {})) o[k] = +(f.integerValue ?? f.doubleValue ?? 0);
+      for (const [k, f] of Object.entries(j.fields || {})) if (RKEY[k]) o[RKEY[k]] = Math.max(0, +(f.integerValue ?? f.doubleValue ?? 0));
       for (const k in local) o[k] = Math.max(o[k] || 0, local[k]); // өөрийн санал заавал тусна
       return o;
     } catch (e) { return local; }
@@ -39,7 +42,7 @@ const Count = {
     const local = LS.get('en_cnt_' + id, {}); local[key] = Math.max(0, (local[key] || 0) + by); LS.set('en_cnt_' + id, local);
     if (!DBP) return;
     try {
-      await fetch(`https://firestore.googleapis.com/v1/${DBP}:commit${DBK}`, { method: 'POST', body: JSON.stringify({ writes: [{ transform: { document: `${DBP}/reactions/${id}`, fieldTransforms: [{ fieldPath: key, increment: { integerValue: String(by) } }] } }] }) });
+      await fetch(`https://firestore.googleapis.com/v1/${DBP}:commit${DBK}`, { method: 'POST', body: JSON.stringify({ writes: [{ transform: { document: `${DBP}/reactions/${id}`, fieldTransforms: [{ fieldPath: FKEY[key] || key, increment: { integerValue: String(by) } }] } }] }) });
     } catch (e) {}
   }
 };
