@@ -274,6 +274,17 @@ aside>.ad-sticky:last-child{position:sticky;top:66px}
 .partner .pb h3{font-size:17px;font-weight:800;margin:4px 0 6px}
 .partner .pb p{font-size:14px;color:#555}
 .partner .pb a{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--red)}
+.partner.feat .pl{position:relative;display:block;background:#0b0b0b;place-items:unset}
+.partner.feat .pl .ph{width:100%;height:100%;object-fit:cover;padding:0;background:#0b0b0b;color:transparent}
+.partner.feat .pl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.65))}
+.partner .lg{position:absolute;left:12px;bottom:12px;z-index:1;background:#fff;height:48px;min-width:48px;max-width:70%;padding:6px 10px;display:flex;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.partner .lg img{height:100%;width:auto;max-width:100%;object-fit:contain;padding:0;background:none}
+.partner .lg b{font-size:15px;font-weight:900;letter-spacing:.02em;color:#0b2a5b;line-height:1;white-space:nowrap}
+.partner .lg b i{font-style:normal;color:var(--red)}
+.partner .pl .play{position:absolute;right:12px;bottom:12px;z-index:1;background:var(--red);color:#fff;font-size:12px;font-weight:800;padding:6px 10px;text-decoration:none}
+.partner .facts{list-style:none;margin:10px 0 0;padding:0;font-size:13px;color:#444;display:grid;gap:4px}
+.partner .facts li{display:flex;gap:6px}
+.partner .links{display:flex;gap:14px;flex-wrap:wrap}
 .pkgs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .pkg{background:var(--ink);color:#fff;padding:24px;border-top:4px solid var(--red)}
 .pkg h3{font-size:19px;font-weight:900;margin:8px 0}
@@ -1152,7 +1163,8 @@ const ADS=[
  {tag:'Enter News',title:'Enter News — Нэг товшилтоор дэлхийг мэд',video:'assets/videos/enternews-intro.mp4',poster:'assets/videos/enternews-intro.jpg',href:'#video'},
  {tag:'Сурталчилгаа байршуулах',title:'Энд таны сурталчилгаа',text:'Өдөр бүр мянга мянган уншигчид хүрнэ.',cta:'☎ 94222201',href:'#advertise',bg:'radial-gradient(circle at 80% 20%,#e41e26cc,transparent 55%),#0b0b0b'},
  {tag:'Enter News',title:'Өглөөний тойм — өдөр бүр 08:00',text:'Өдрийн гол 5 мэдээг 3 минутад.',cta:'▶ Үзэх',href:'#video',bg:'linear-gradient(135deg,#0b0b0b 30%,#7a0d12)'},
- {tag:'Жишээ сурталчилгаа',title:'Өвлийн их хямдрал −30%',text:'Захиалагчийн нэр, лого, зураг энд байрлана.',cta:'Дэлгэрэнгүй',href:'#advertise',bg:'radial-gradient(circle at 20% 20%,#0b6bb5aa,transparent 55%),#0b0b0b'},
+ {tag:'Хамтрагч байгууллага',title:'Скай Кинг Секьюрити',img:'https://i.ytimg.com/vi/gUKcKpOULrc/hqdefault.jpg',href:'#advertise'},
+ {tag:'Хамтрагч байгууллага',title:'Идэр их сургууль',img:'https://i.ytimg.com/vi/GR5H0NWRAfk/hqdefault.jpg',href:'#advertise'},
  {tag:'Enter News',title:'Мэдээлэл өгөх үү?',text:'Таны мэдээлэл бидэнд чухал.',cta:'✉ Холбогдох',href:'#contact',bg:'linear-gradient(135deg,#111 40%,#1d1d1d)'}
 ];
 function adBox(start=0){
@@ -1289,11 +1301,21 @@ const CONTACT={
   address:'Улаанбаатар хот',               // ← оффисын хаягаа бичнэ
   hours:'Даваа–Баасан 09:00–18:00'         // ← ажлын цагаа бичнэ
 };
-// Хамтран ажилладаг байгууллагууд (ЖИШЭЭ — жинхэнэ мэдээллээр солино).
-// logo:'assets/partners/xxx.png' өгвөл лого нь харагдана.
+// Хамтран ажилладаг байгууллагууд.
+// logo: лого зураг · photo: нүүр зураг · youtube: сурталчилгааны бичлэгийн ID
 const PARTNERS=[
- {name:'Хамтрагч байгууллага 1',type:'Мэдээллийн түнш',text:'Байгууллагын товч танилцуулга, хамтын ажиллагааны чиглэл.',url:''},
- {name:'Хамтрагч байгууллага 2',type:'Сурталчилгааны захиалагч',text:'Байгууллагын товч танилцуулга, хамтын ажиллагааны чиглэл.',url:''},
+ {name:'Скай Кинг Секьюрити',en:'Sky King Security LLC',type:'Хамтрагч байгууллага · Харуул хамгаалалт',
+  text:'2009 оноос дохиолол, гэрээт харуул хамгаалалтын чиглэлээр үйл ажиллагаа явуулж буй хамгаалалтын компани. Байгууллага, айл өрхийн харуул хамгаалалт, хулгайн дохиолол, камерын системийн суурилуулалт, засвар үйлчилгээ үзүүлдэг.',
+  facts:['🛡 Харуул хамгаалалтын тусгай зөвшөөрөлтэй','📍 БЗД, 1-р хороо, Нисора тауэр, 9 давхар, 902 тоот','☎ 7711-0508 · 9922-2236'],
+  logoText:'SKY<i>KING</i>',photo:'https://i.ytimg.com/vi/gUKcKpOULrc/hqdefault.jpg',youtube:'gUKcKpOULrc',
+  url:'http://www.skyking.mn',fb:'https://www.facebook.com/SKYKING.HARUUL.HAMGAALALT'},
+ {name:'Идэр их сургууль',en:'Ider University',type:'Хамтрагч байгууллага · Их сургууль',
+  text:'1995 онд байгуулагдсан, Улаанбаатар хотын төвд байрлах их сургууль. Бакалавр, магистр, докторын хөтөлбөртэй бөгөөд бизнес, нягтлан бодох бүртгэлийн хөтөлбөрүүд нь АНУ-ын ACBSP-ийн олон улсын магадлан итгэмжлэлтэй. «Хамгийн сайн гадаад харилцаатай» сургууль.',
+  facts:['🎓 Бакалавр · Магистр · Доктор','🌏 Олон улсын их сургуулиудтай хамтын ажиллагаатай','📍 СБД, 8-р хороо, Оюутны гудамж 7'],
+  logo:'https://static.wixstatic.com/media/5649bd_42c4ddb5cc6e4d5fa655127406826f1a~mv2.png',
+  photo:'https://static.wixstatic.com/media/5649bd_b057e41ccc734e549a1e4041718cd0da~mv2.jpg',
+  photoAlt:'https://i.ytimg.com/vi/GR5H0NWRAfk/hqdefault.jpg',youtube:'GR5H0NWRAfk',
+  url:'https://www.ider.edu.mn',fb:''},
  {name:'Хамтрагч байгууллага 3',type:'Ивээн тэтгэгч',text:'Байгууллагын товч танилцуулга, хамтын ажиллагааны чиглэл.',url:''},
  {name:'Хамтрагч байгууллага 4',type:'Контент түнш',text:'Байгууллагын товч танилцуулга, хамтын ажиллагааны чиглэл.',url:''}
 ];
@@ -1343,11 +1365,21 @@ function contact(){
      <span class="meta" style="display:inline-flex;margin-left:12px">Таны имэйл програм нээгдэж, мессеж ${esc(C.email)} руу бэлэн болно.</span></div>
    </form></section>`;
 }
+function partnerCard(p){
+  const ini=esc(p.name.split(' ').map(w=>w[0]).join('').slice(0,3).toUpperCase());
+  let top;
+  if(p.photo){
+    const lg=p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)} лого" onerror="this.outerHTML='<b>${ini}</b>'">`:`<b>${p.logoText||ini}</b>`;
+    top=`<div class="pl"><img class="ph" src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" ${p.photoAlt?`onerror="this.onerror=null;this.src='${esc(p.photoAlt)}'"`:''}><span class="lg">${lg}</span>${p.youtube?`<a class="play" href="https://www.youtube.com/watch?v=${esc(p.youtube)}" target="_blank" rel="noopener">▶ Сурталчилгаа</a>`:''}</div>`;
+  } else top=`<div class="pl">${p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)}">`:ini}</div>`;
+  const links=[p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">Вэбсайт →</a>`:'',p.fb?`<a href="${esc(p.fb)}" target="_blank" rel="noopener">Facebook →</a>`:''].join('');
+  return `<div class="partner${p.photo?' feat':''}">${top}
+     <div class="pb"><small>${esc(p.type)}</small><h3>${esc(p.name)}</h3>${p.en?`<div style="font-size:12px;color:#888;margin:-4px 0 6px">${esc(p.en)}</div>`:''}<p>${esc(p.text)}</p>${p.facts?`<ul class="facts">${p.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}${links?`<div class="links">${links}</div>`:''}</div></div>`;
+}
 function advertise(){
   return pgHero('advertise','Сурталчилгаа','Enter News-тэй хамтран ажилладаг байгууллагууд болон сурталчилгаа байршуулах боломжууд.')+`
   <section class="pg-sec"><h2>Хамтран ажилладаг байгууллагууд</h2><div class="partners">
-   ${PARTNERS.map(p=>`<div class="partner"><div class="pl">${p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)}">`:esc(p.name.split(' ').map(w=>w[0]).join('').slice(0,3).toUpperCase())}</div>
-     <div class="pb"><small>${esc(p.type)}</small><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p>${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">Вэбсайт →</a>`:''}</div></div>`).join('')}
+   ${PARTNERS.map(partnerCard).join('')}
   </div></section>
   <section class="pg-sec"><h2>Сурталчилгааны байршил</h2><div class="pkgs">
    <div class="pkg"><div class="sz">300 × 250</div><h3>Хажуугийн дэлгэц</h3><p>Нүүр, ангилал, мэдээний хуудас бүрийн хажууд эргэлдэж харагдана.</p></div>
