@@ -1830,5 +1830,76 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.conta
 })();
 </script>
 
+
+<!-- ===== ШИНЭ ЖИЛИЙН УУР АМЬСГАЛ (12/01 – 01/15 хооронд автоматаар асна) ===== -->
+<style>
+.ny-bar{background:linear-gradient(90deg,#7a0d12,#e41e26 50%,#7a0d12);color:#fff;font:700 13.5px Inter,system-ui,sans-serif;text-align:center;padding:8px 44px;position:relative;letter-spacing:.02em}
+.ny-bar b{color:#ffd76a;font-weight:900}
+.ny-bar .cd{display:inline-flex;gap:6px;margin-left:10px;vertical-align:middle}
+.ny-bar .cd span{background:rgba(0,0,0,.35);padding:2px 7px;border-radius:3px;font-variant-numeric:tabular-nums;font-weight:800}
+.ny-bar .cd small{font-weight:600;opacity:.8;margin-left:2px;font-size:11px}
+.ny-snowbtn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.3);border:0;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:15px;line-height:28px}
+.ny-garland{height:22px;background:var(--ink);position:relative;overflow:hidden;display:flex;justify-content:space-around;align-items:flex-start;border-top:1px solid #1c1c1c}
+.ny-garland::before{content:"";position:absolute;left:0;right:0;top:-14px;height:22px;border-bottom:2px solid #2d2d2d;border-radius:0 0 50% 50%/0 0 100% 100%}
+.ny-garland i{width:9px;height:13px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:5px;position:relative;animation:nyBlink 1.6s ease-in-out infinite;animation-delay:calc(var(--k)*-.37s)}
+.ny-garland i::before{content:"";position:absolute;top:-3px;left:2px;width:5px;height:4px;background:#555;border-radius:1px}
+.ny-garland i:nth-child(4n+1){background:#e41e26;--g:#e41e26}.ny-garland i:nth-child(4n+2){background:#ffd76a;--g:#ffd76a}
+.ny-garland i:nth-child(4n+3){background:#3ddc84;--g:#3ddc84}.ny-garland i:nth-child(4n){background:#4fb3ff;--g:#4fb3ff}
+@keyframes nyBlink{0%,100%{opacity:.35;box-shadow:none}50%{opacity:1;box-shadow:0 0 10px 2px var(--g)}}
+.logo.anim{position:relative}
+.ny-hat{position:absolute;left:-16px;top:-20px;width:40px;transform:rotate(-24deg);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+#nySnow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+@media (prefers-reduced-motion:reduce){.ny-garland i{animation:none;opacity:1}#nySnow{display:none}}
+@media (max-width:600px){.ny-bar{font-size:12px;padding:7px 40px}.ny-bar .cd{display:flex;justify-content:center;margin:4px 0 0}.ny-hat{width:30px;left:-12px;top:-15px}}
+</style>
+<script>
+(function(){
+  const now=new Date(), y=now.getFullYear(), m=now.getMonth(), d=now.getDate();
+  const on=(m===11)||(m===0&&d<=15); if(!on) return;               // 12-р сарын 1 – 1-р сарын 15
+  const target=new Date((m===11?y+1:y),0,1,0,0,0), ny=target.getFullYear();
+  // 1) Дээд талын баяр хүргэлт + тоолуур
+  const bar=document.createElement('div'); bar.className='ny-bar';
+  bar.innerHTML='<span id="nyTxt"></span><button class="ny-snowbtn" id="nySnowBtn" title="Цас асаах/унтраах" aria-label="Цас асаах/унтраах">❄</button>';
+  document.body.insertBefore(bar,document.body.firstChild);
+  const txt=bar.querySelector('#nyTxt'), p2=n=>String(n).padStart(2,'0');
+  function tick(){
+    const ms=target-new Date();
+    if(ms<=0||m===0){txt.innerHTML='🎆 <b>'+ny+'</b> оны мэнд хүргэе! Enter News-ийн хамт олноос шинэ оны баярын мэнд дэвшүүлье 🎉';return;}
+    const D=Math.floor(ms/864e5),H=Math.floor(ms/36e5)%24,M=Math.floor(ms/6e4)%60,S=Math.floor(ms/1e3)%60;
+    txt.innerHTML='🎄 Шинэ <b>'+ny+'</b> он хүртэл <span class="cd"><span>'+D+'<small>өдөр</small></span><span>'+p2(H)+'<small>цаг</small></span><span>'+p2(M)+'<small>мин</small></span><span>'+p2(S)+'<small>сек</small></span></span>';
+  }
+  tick(); setInterval(tick,1000);
+  // 2) Гирлянд гэрэл
+  const mh=document.querySelector('.masthead');
+  if(mh){const g=document.createElement('div');g.className='ny-garland';g.setAttribute('aria-hidden','true');
+    g.innerHTML=Array.from({length:40},(_,k)=>'<i style="--k:'+k+'"></i>').join('');mh.after(g);
+  // 3) Логон дээр өвлийн малгай
+    const lg=mh.querySelector('.logo');
+    if(lg){lg.insertAdjacentHTML('beforeend','<svg class="ny-hat" viewBox="0 0 64 56" aria-hidden="true"><path d="M8 44 C14 20 30 6 50 10 C44 16 42 26 44 36 Z" fill="#e41e26"/><path d="M50 10 C56 12 58 20 56 26" stroke="#e41e26" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="56" cy="28" r="6" fill="#fff"/><rect x="4" y="40" width="46" height="11" rx="5.5" fill="#fff"/></svg>');}
+  }
+  // 4) Цас
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const KEY='en_snow', btn=bar.querySelector('#nySnowBtn');
+  let cv,ctx,fl=[],raf=0,W,H;
+  function size(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;}
+  function start(){
+    if(!cv){cv=document.createElement('canvas');cv.id='nySnow';document.body.appendChild(cv);ctx=cv.getContext('2d');addEventListener('resize',size);}
+    cv.style.display='';size();
+    const n=innerWidth<700?45:90;
+    fl=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*2.2+.8)*devicePixelRatio,s:(Math.random()*.6+.35)*devicePixelRatio,w:Math.random()*6.28,o:Math.random()*.5+.45}));
+    const loop=()=>{ctx.clearRect(0,0,W,H);
+      for(const f of fl){f.y+=f.s;f.w+=.012;f.x+=Math.sin(f.w)*.45*devicePixelRatio;
+        if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}
+        ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fillStyle='rgba(255,255,255,'+f.o+')';ctx.shadowColor='rgba(150,180,210,.6)';ctx.shadowBlur=3;ctx.fill();}
+      raf=requestAnimationFrame(loop);};
+    cancelAnimationFrame(raf);loop();btn.style.opacity=1;
+  }
+  function stop(){cancelAnimationFrame(raf);if(cv)cv.style.display='none';btn.style.opacity=.5;}
+  let snow=true; try{snow=localStorage.getItem(KEY)!=='0';}catch(e){}
+  snow?start():stop();
+  btn.onclick=()=>{snow=!snow;try{localStorage.setItem(KEY,snow?'1':'0');}catch(e){}snow?start():stop();};
+  document.addEventListener('visibilitychange',()=>{if(!snow)return;document.hidden?cancelAnimationFrame(raf):start();});
+})();
+</script>
 </body>
 </html>
