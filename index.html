@@ -1698,6 +1698,8 @@ if(location.hash.startsWith('#news-'))mountComments(+location.hash.slice(6));
 .cb-head{background:var(--ink);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
 .cb-av{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;font:900 17px Inter,sans-serif;color:var(--ink);letter-spacing:-.04em;flex:none}
 .cb-av i{color:var(--red);font-style:normal}
+.cb-av{overflow:hidden;background:#0b0b0b;box-shadow:0 0 0 2px #fff}
+.cb-av img{width:100%;height:100%;object-fit:cover;display:block}
 .cb-head b{display:block;font-size:15px}
 .cb-head small{color:#9a9a9a;font-size:12px;display:flex;align-items:center;gap:6px}
 .cb-head small:before{content:"";width:7px;height:7px;border-radius:50%;background:#3ddc84}
@@ -1733,7 +1735,7 @@ if(location.hash.startsWith('#news-'))mountComments(+location.hash.slice(6));
 </button>
 <div class="cb" id="cb" role="dialog" aria-label="Enter туслах чат">
   <div class="cb-head">
-    <div class="cb-av">E<i>.</i></div>
+    <div class="cb-av"><img src="assets/logo.png" alt="Enter News"></div>
     <div><b>Enter туслах</b><small>Онлайн · мэдээ хайж өгнө</small></div>
     <button class="cb-x" id="cbX" aria-label="Хаах">×</button>
   </div>
