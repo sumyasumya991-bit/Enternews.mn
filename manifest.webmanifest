@@ -1,0 +1,16 @@
+{
+  "name": "Enter News — Нэг товшилтоор дэлхийг мэд",
+  "short_name": "Enter News",
+  "description": "Монгол болон дэлхийн шинэ мэдээ",
+  "lang": "mn",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0b0b",
+  "theme_color": "#0b0b0b",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

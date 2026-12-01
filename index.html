@@ -13,6 +13,12 @@
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Enter News">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="assets/extras.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
 <style>
@@ -1435,13 +1441,15 @@ function route(){
   else if(h==='about') html=about();
   else if(h==='contact') html=contact();
   else if(h==='advertise') html=advertise();
+  else if(h==='tip'&&window.tipPage) html=tipPage();
   else if(CATS.some(c=>c.id===h)) html=category(h);
   else html=home();
   $('#app').innerHTML=html;startAds();
   if(h.startsWith('news-')&&window.mountComments)mountComments(+h.slice(5));
+  if(window.afterRoute)afterRoute(h);
   document.querySelectorAll('#navLinks a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+h||(h==='home'&&a.getAttribute('href')==='#home')));
   const n=h.startsWith('news-')&&N.find(x=>x.id===+h.slice(5));
-  const PT={about:'Бидний тухай',contact:'Холбоо барих',advertise:'Сурталчилгаа'};
+  const PT={about:'Бидний тухай',contact:'Холбоо барих',advertise:'Сурталчилгаа',tip:'Мэдээлэл илгээх'};
   document.title=n?n.title+' — Enter News':PT[h]?PT[h]+' — Enter News':'Enter News — Нэг товшилтоор дэлхийг мэд';
 }
 function go(){query='';$('#q').value='';route();window.scrollTo(0,0);}
@@ -1908,5 +1916,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.conta
   document.addEventListener('visibilitychange',()=>{if(!snow)return;document.hidden?cancelAnimationFrame(raf):start();});
 })();
 </script>
+<script src="assets/extras.js" defer></script>
 </body>
 </html>

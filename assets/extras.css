@@ -1,0 +1,121 @@
+/* ===== Enter News — нэмэлт боломжуудын загвар ===== */
+
+/* 3) Цаг агаар · агаар · ханш (дээд мөр) */
+#enInfo{display:flex;gap:14px;align-items:center;flex:1;min-width:0;justify-content:flex-start;white-space:nowrap;overflow:hidden;font-size:12.5px;color:#bdbdbd}
+#enInfo.empty{visibility:hidden}
+#enInfo .ei{display:inline-flex;align-items:center;gap:4px}
+#enInfo b{color:#fff;font-weight:800}
+#enInfo small{color:#9a9a9a;font-size:11px}
+#enInfo .aqd{width:8px;height:8px;border-radius:50%;display:inline-block;box-shadow:0 0 6px currentColor}
+.utility .tiplink{color:#fff!important;font-weight:700}
+.utility .instbtn{background:var(--red);color:#fff;border:0;font:700 12px Inter,sans-serif;padding:4px 10px;border-radius:3px;cursor:pointer}
+@media (max-width:1500px){#enInfo .ei:nth-child(n+5){display:none}}
+@media (max-width:1500px){#enInfo small{display:none}}
+@media (max-width:1100px){#enInfo .ei:nth-child(n+4){display:none}}
+@media (max-width:900px){#enInfo small{display:none}}
+@media (max-width:760px){
+  .utility .wrap{height:auto!important;padding-top:6px;padding-bottom:6px;flex-wrap:wrap;justify-content:center;gap:6px 12px}
+  #today{display:none}
+  #enInfo{flex-basis:100%;gap:10px;font-size:12px}
+  #enInfo .ei:nth-child(n+4){display:none}
+  .utility .links{display:flex!important;gap:12px}
+  .utility .links a:not(.tiplink){display:none}
+}
+
+/* 1) Өнөөдрийн 5 + хажуугийн багана */
+.xrow{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;margin-top:36px}
+.xcol{display:flex;flex-direction:column;gap:18px}
+.t5{background:var(--ink);color:#fff;padding:24px 26px 14px;border-top:5px solid var(--red);height:100%}
+.t5-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #2a2a2a;padding-bottom:12px;margin-bottom:4px}
+.t5-head h2{font-size:26px;font-weight:900;letter-spacing:-.02em}
+.t5-head h2 em{font-style:normal;color:var(--red)}
+.t5-head span{font-size:12px;color:#9a9a9a;letter-spacing:.12em;text-transform:uppercase}
+.t5 ol{list-style:none;margin:0;padding:0}
+.t5 li a{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid #222;color:#fff;transition:background .2s}
+.t5 li:last-child a{border-bottom:0}
+.t5 li a:hover b{color:#ff6b70}
+.t5-n{font:900 34px/1 Inter,sans-serif;color:var(--red);letter-spacing:-.04em}
+.t5 b{display:block;font-size:16.5px;font-weight:800;line-height:1.3;transition:color .2s}
+.t5 small{display:block;margin-top:5px;font-size:13.5px;color:#a9a9a9;line-height:1.45}
+
+.xbox{background:var(--soft);padding:18px 20px;border-left:5px solid var(--red)}
+.xbox-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.xbox-h span{font-size:18px}
+.xbox-h h3{font-size:16px;font-weight:900;letter-spacing:.02em;text-transform:uppercase}
+
+/* 2) Энэ өдөр түүхэнд */
+.hist-i{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.hist-y{font:900 30px/1 Merriweather,Georgia,serif;color:var(--red)}
+.hist-i small{font-size:12px;color:#777;font-weight:700}
+.hist-i p{font-size:14.5px;line-height:1.5;margin-top:3px;color:#222}
+
+/* 6) Санал асуулга */
+.poll-q{font-weight:800;font-size:15.5px;line-height:1.35;margin-bottom:10px}
+.poll-o{display:grid;gap:7px}
+.poll-o button{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:#fff;border:1px solid #d9d9d9;padding:9px 12px;font:600 14px Inter,sans-serif;color:#141414;cursor:pointer;border-radius:3px;transition:border-color .2s}
+.poll-o button:hover:not(.done){border-color:var(--red)}
+.poll-o .pb{position:absolute;left:0;top:0;bottom:0;width:0;background:#ffe1e2;transition:width .8s cubic-bezier(.2,.8,.2,1);z-index:0}
+.poll-o .pt,.poll-o .pp{position:relative;z-index:1}
+.poll-o .pp{font-weight:900;color:var(--red)}
+.poll-o button.done{cursor:default}
+.poll-o button.mine{border-color:var(--red)}
+.poll-o button.mine .pt::after{content:" ✓";color:var(--red);font-weight:900}
+.poll-f{margin-top:8px;font-size:12px;color:#777}
+
+/* 7) Мэдээлэл илгээх */
+.tipcta{display:flex;align-items:center;gap:14px;background:var(--red);color:#fff;border-left-color:#7a0d12;transition:transform .2s}
+.tipcta:hover{transform:translateY(-2px)}
+.tipcta>span{font-size:28px}
+.tipcta h3{font-size:17px;font-weight:900}
+.tipcta p{font-size:13px;opacity:.9;margin-top:2px}
+.tipcta em{font-style:normal;font-size:24px;font-weight:900;margin-left:auto}
+.tipwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
+.tipside{background:var(--soft);padding:22px;border-top:4px solid var(--red)}
+.tipside h3{font-size:18px;font-weight:900;margin-bottom:10px}
+.tipside ul{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px;font-size:14px}
+.tipside p{font-size:14px;margin-top:8px}
+.tipfile{padding:10px!important;background:#fafafa!important}
+.cform .chk{flex-direction:row!important;align-items:center;font-weight:600}
+@media (max-width:1000px){.xrow,.tipwrap{grid-template-columns:1fr}}
+
+/* 8) Хэрэгтэй байсан уу */
+.helpful{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:28px 0 8px;padding:16px 18px;background:var(--soft);border-left:5px solid var(--red)}
+.helpful .hq{font-weight:800;font-size:15px;margin-right:auto}
+.helpful button{background:#fff;border:1px solid #cfcfcf;padding:8px 14px;font:700 14px Inter,sans-serif;cursor:pointer;border-radius:20px;transition:all .2s}
+.helpful button:hover:not(:disabled){border-color:var(--red);color:var(--red)}
+.helpful button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.helpful button:disabled:not(.on){opacity:.45;cursor:default}
+.helpful .hr{flex-basis:100%;font-size:13px;color:#555;font-weight:600}
+.helpful .hr:empty{display:none}
+
+/* 5) Шуурхай анхааруулга */
+#enAlert{background:#b8121a;color:#fff;position:sticky;top:50px;z-index:39;box-shadow:0 4px 14px rgba(0,0,0,.25);animation:alIn .5s ease}
+#enAlert .wrap{display:flex;align-items:center;gap:14px;min-height:46px}
+#enAlert .al-tag{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#b8121a;font-weight:900;font-size:12px;letter-spacing:.1em;padding:5px 10px;white-space:nowrap;animation:alFlash 1.2s steps(2,start) infinite}
+#enAlert .al-tag i{width:8px;height:8px;border-radius:50%;background:#b8121a}
+#enAlert a{color:#fff;font-weight:800;font-size:15px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#enAlert a:hover{text-decoration:underline}
+#enAlert button{background:none;border:0;color:#fff;font-size:16px;cursor:pointer;opacity:.8}
+@keyframes alIn{from{transform:translateY(-100%);opacity:0}}
+@keyframes alFlash{0%,100%{opacity:1}50%{opacity:.55}}
+@media (max-width:760px){#enAlert a{white-space:normal;font-size:14px}#enAlert .al-tag{font-size:10px}}
+
+/* 4) Enter дарж унш */
+.card:hover .media::after,.lead:hover .media::after{content:"↵";position:absolute;right:10px;bottom:10px;z-index:3;width:38px;height:38px;display:grid;place-items:center;background:#fff;color:#111;font:900 20px Inter,sans-serif;border-radius:6px;box-shadow:0 3px 0 #bbb,0 6px 14px rgba(0,0,0,.35);animation:keyPop .25s ease}
+.en-press{animation:press .26s ease}
+@keyframes press{40%{transform:scale(.97) translateY(2px)}}
+@keyframes keyPop{from{transform:scale(.6);opacity:0}}
+.en-key{position:fixed;left:50%;top:50%;z-index:200;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;background:#fff;color:#111;padding:16px 26px 16px 22px;border-radius:12px;font:900 28px Inter,sans-serif;letter-spacing:-.02em;box-shadow:0 7px 0 #c9c9c9,0 22px 50px rgba(0,0,0,.45);animation:keyHit .6s ease forwards;pointer-events:none}
+.en-key b{color:var(--red);font-size:34px}
+@keyframes keyHit{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}25%{opacity:1;transform:translate(-50%,-50%) scale(1)}40%{transform:translate(-50%,calc(-50% + 6px));box-shadow:0 1px 0 #c9c9c9,0 10px 24px rgba(0,0,0,.4)}60%{transform:translate(-50%,-50%);box-shadow:0 7px 0 #c9c9c9,0 22px 50px rgba(0,0,0,.45);opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.05)}}
+
+/* 12) Апп болгох заавар */
+#enHelp{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+#enHelp .hb{position:relative;background:#fff;max-width:420px;width:100%;padding:20px 22px;border-radius:10px;display:flex;gap:14px;border-top:5px solid var(--red);animation:alIn .3s ease}
+#enHelp img{width:52px;height:52px;border-radius:12px;flex:none}
+#enHelp ol{margin:8px 0 6px 18px;font-size:14px;line-height:1.7}
+#enHelp small{color:#777}
+#enHelp button{position:absolute;right:10px;top:8px;background:none;border:0;font-size:18px;cursor:pointer}
+@media (min-width:761px){#enHelp{align-items:center}}
+
+@media (prefers-reduced-motion:reduce){.en-key,#enAlert,#enAlert .al-tag{animation:none}}
