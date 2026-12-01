@@ -1,7 +1,7 @@
 /* Enter News — апп горимын service worker.
    Үргэлж интернетээс шинэ хувилбарыг авна; интернетгүй үед сүүлд үзсэнийг харуулна. */
-const CACHE = 'enternews-v2';
-const CORE = ['/', '/index.html', '/assets/extras.css', '/assets/extras.js', '/assets/logo.png', '/assets/icon-192.png', '/manifest.webmanifest'];
+const CACHE = 'enternews-v3';
+const CORE = ['/', '/index.html', '/assets/extras.css', '/assets/extras.js', '/assets/market.js', '/assets/toolol.js', '/assets/logo.png', '/assets/icon-192.png', '/manifest.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
