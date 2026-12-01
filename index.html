@@ -1444,6 +1444,7 @@ function route(){
   else if(h==='tip'&&window.tipPage) html=tipPage();
   else if((h==='zar'||h==='zar-add')&&window.zarPage) html=zarPage();
   else if(h==='data'&&window.dataPage) html=dataPage();
+  else if(h==='toolol'&&window.toololPage) html=toololPage();
   else if(CATS.some(c=>c.id===h)) html=category(h);
   else html=home();
   $('#app').innerHTML=html;startAds();
@@ -1451,7 +1452,7 @@ function route(){
   if(window.afterRoute)afterRoute(h);
   document.querySelectorAll('#navLinks a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+h||(h==='home'&&a.getAttribute('href')==='#home')));
   const n=h.startsWith('news-')&&N.find(x=>x.id===+h.slice(5));
-  const PT={about:'Бидний тухай',contact:'Холбоо барих',advertise:'Сурталчилгаа',tip:'Мэдээлэл илгээх',zar:'Зарын булан','zar-add':'Зар өгөх',data:'Тоон мэдээ'};
+  const PT={about:'Бидний тухай',contact:'Холбоо барих',advertise:'Сурталчилгаа',tip:'Мэдээлэл илгээх',zar:'Зарын булан','zar-add':'Зар өгөх',data:'Тоон мэдээ',toolol:'Билгийн тоолол'};
   document.title=n?n.title+' — Enter News':PT[h]?PT[h]+' — Enter News':'Enter News — Нэг товшилтоор дэлхийг мэд';
 }
 function go(){query='';$('#q').value='';route();window.scrollTo(0,0);}
@@ -1920,6 +1921,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.conta
 </script>
 <script src="assets/extras.js" defer></script>
 <script src="assets/market.js" defer></script>
+<script src="assets/toolol-data.js" defer></script>
 <script src="assets/toolol.js" defer></script>
 </body>
 </html>
