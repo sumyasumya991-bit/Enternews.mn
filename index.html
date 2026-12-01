@@ -36,6 +36,22 @@ button{cursor:pointer}
 .logo .e i{font-style:normal;color:var(--red)}
 .logo .n{background:var(--red);color:#fff;font-weight:800;letter-spacing:.2em;font-size:19px;padding:4px 8px 3px 11px;align-self:flex-end;margin-right:24px;margin-top:5px}
 .tagline{font-size:13px;color:#9a9a9a;letter-spacing:.25em;text-transform:uppercase}
+/* Хөдөлгөөнт лого (нүүрний дээд хэсэг) */
+.logo.anim .e b{display:inline-block;font-weight:900;opacity:0;transform:translateY(-.55em) scale(.9);
+ background:linear-gradient(105deg,#fff 42%,#ff6b70 50%,#fff 58%);background-size:320% 100%;background-position:100% 0;
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ animation:lgIn .55s cubic-bezier(.2,.9,.3,1.35) forwards,lgShine 7s ease-in-out infinite;
+ animation-delay:calc(var(--i)*.08s),calc(1.4s + var(--i)*.07s)}
+.logo.anim .e i{display:inline-block;transform:scale(0);animation:lgDot .45s cubic-bezier(.3,1.6,.5,1) .5s forwards,lgPulse 2.4s ease-in-out 1.2s infinite}
+.logo.anim .n{clip-path:inset(0 100% 0 0);animation:lgWipe .5s cubic-bezier(.6,0,.2,1) .75s forwards}
+.logo.anim:hover .e b{animation:lgHop .5s ease both;animation-delay:calc(var(--i)*.05s);opacity:1;transform:none;color:#fff;background:none}
+@keyframes lgIn{to{opacity:1;transform:none}}
+@keyframes lgShine{0%,70%{background-position:100% 0}88%,100%{background-position:0 0}}
+@keyframes lgDot{to{transform:scale(1)}}
+@keyframes lgPulse{0%,100%{transform:scale(1);text-shadow:none}50%{transform:scale(1.35);text-shadow:0 0 14px rgba(228,30,38,.9)}}
+@keyframes lgWipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes lgHop{0%,100%{transform:none}40%{transform:translateY(-.18em)}}
+@media (prefers-reduced-motion:reduce){.logo.anim .e b,.logo.anim .e i,.logo.anim .n{animation:none!important;opacity:1;transform:none;clip-path:none;color:#fff;background:none}}
 .mh-right{display:flex;justify-content:flex-end;gap:10px}
 .btn{height:40px;padding:0 18px;border-radius:2px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px}
 .btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#c8151d}
@@ -330,7 +346,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 
 <header class="masthead"><div class="wrap">
   <div class="tagline">Нэг товшилтоор дэлхийг мэд</div>
-  <a class="logo" href="#home" aria-label="Enter News нүүр"><span class="e">ENTER<i>.</i></span><span class="n">NEWS</span></a>
+  <a class="logo anim" href="#home" aria-label="Enter News нүүр"><span class="e" aria-hidden="true"><b style="--i:0">E</b><b style="--i:1">N</b><b style="--i:2">T</b><b style="--i:3">E</b><b style="--i:4">R</b><i>.</i></span><span class="n" aria-hidden="true">NEWS</span></a>
   <div class="mh-right"><button class="btn btn-ghost" onclick="scrollToNews()">Мэдээллийн товхимол</button><a class="btn btn-red" href="#video">▶ Шууд</a></div>
 </div></header>
 
