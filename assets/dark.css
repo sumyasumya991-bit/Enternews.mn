@@ -1,0 +1,100 @@
+/* ===== Enter News — Шөнийн горим (dark mode) =====
+   Цэсний ☾ товчоор солигдоно. Сонголт хөтөч дээр хадгалагдана;
+   анх ороход утас/компьютерийн тохиргоог дагана. */
+
+/* Товч */
+.theme-btn{color:#fff;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;transition:background .2s}
+.theme-btn:hover{background:#222}
+.theme-btn .i-sun{display:none}
+html[data-theme="dark"] .theme-btn .i-sun{display:block}
+html[data-theme="dark"] .theme-btn .i-moon{display:none}
+
+/* Үндсэн өнгөнүүд */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121212;--soft:#1b1b1b;--line:#2c2c2c;--text:#e9e9e9;--muted:#9c9c9c;--ink:#0a0a0a;
+  --dk-card:#181818;--dk-field:#1f1f1f;--dk-body:#d6d6d6;--dk-sub:#b5b5b5;
+}
+html[data-theme="dark"] body{background:var(--bg);color:var(--text)}
+
+/* Хэсгийн дээд зураас (цайвар фон дээр хар байсан) */
+html[data-theme="dark"] .sec-head,
+html[data-theme="dark"] .related,
+html[data-theme="dark"] .pg-sec>h2{border-top-color:#e9e9e9}
+html[data-theme="dark"] .video-band .sec-head{border-color:#e9e9e9}
+
+/* Бичвэрийн өнгө */
+html[data-theme="dark"] .lead p,
+html[data-theme="dark"] .card p,
+html[data-theme="dark"] .article .standfirst,
+html[data-theme="dark"] .pg-lead,
+html[data-theme="dark"] .hist-i p{color:var(--dk-sub)}
+html[data-theme="dark"] .body p{color:var(--dk-body)}
+html[data-theme="dark"] .tile p,
+html[data-theme="dark"] .partner .pb p,
+html[data-theme="dark"] .partner .facts,
+html[data-theme="dark"] .helpful .hr,
+html[data-theme="dark"] .zorg,html[data-theme="dark"] .zb p,html[data-theme="dark"] .zmeta,
+html[data-theme="dark"] .spbar.empty,html[data-theme="dark"] .elec h4,
+html[data-theme="dark"] .ileg,html[data-theme="dark"] .tl-moon,html[data-theme="dark"] .tleg{color:var(--muted)}
+html[data-theme="dark"] .partner .lg b,html[data-theme="dark"] .sptext{color:#9cc0ff}
+html[data-theme="dark"] .article blockquote,html[data-theme="dark"] .body blockquote{color:var(--text)}
+
+/* Харанхуй блокуудыг дэвсгэрээс ялгах */
+html[data-theme="dark"] .t5,
+html[data-theme="dark"] .news-cta,
+html[data-theme="dark"] .pkg,
+html[data-theme="dark"] .zcall{border:1px solid var(--line)}
+html[data-theme="dark"] .share button:hover,
+html[data-theme="dark"] .ccard:hover{border-color:#e9e9e9}
+html[data-theme="dark"] .tags a:hover,
+html[data-theme="dark"] .chips a:hover{background:#e9e9e9;color:#111}
+html[data-theme="dark"] .ccard .ic{background:#262626}
+html[data-theme="dark"] .byline img{border:1px solid var(--line)}
+html[data-theme="dark"] .tc.sel{outline-color:#e9e9e9}
+html[data-theme="dark"] .ztabs button.on{background:#e9e9e9;color:#111;border-color:#e9e9e9}
+html[data-theme="dark"] .ztabs button.on i{color:var(--red)}
+html[data-theme="dark"] .spbar{border-left-color:#e9e9e9}
+
+/* Цагаан карт, товч, маягтын талбар */
+html[data-theme="dark"] .poll-o button,
+html[data-theme="dark"] .helpful button,
+html[data-theme="dark"] .ztabs button,
+html[data-theme="dark"] .cform input,html[data-theme="dark"] .cform select,html[data-theme="dark"] .cform textarea,
+html[data-theme="dark"] .tipfile{background:var(--dk-field)!important;color:var(--text);border-color:#383838}
+html[data-theme="dark"] .poll-o .pb{background:rgba(228,30,38,.28)}
+html[data-theme="dark"] .zcard,
+html[data-theme="dark"] .zpkg,
+html[data-theme="dark"] .icard,
+html[data-theme="dark"] .tc{background:var(--dk-card)}
+html[data-theme="dark"] .zcard.top{background:#211617}
+html[data-theme="dark"] .zimg{background:#262626}
+html[data-theme="dark"] .zslot{border-color:#3a3a3a}
+html[data-theme="dark"] .tc.empty{background:#151515}
+html[data-theme="dark"] .tc.good,html[data-theme="dark"] .tleg i.g{background:#15281b}
+html[data-theme="dark"] .tc.bad,html[data-theme="dark"] .tleg i.b{background:#2a1617}
+html[data-theme="dark"] .tl-list li.ok{color:#6fd18f}
+html[data-theme="dark"] .toolol{background:linear-gradient(135deg,#231d10,#1b1b1b)}
+html[data-theme="dark"] .tscd{border-top-color:#4a4127}
+html[data-theme="dark"] .tldr{background:#241516;border-color:#4a2427}
+html[data-theme="dark"] .ibar .it{background:#2a2a2a}
+
+/* Мэдээлэл, график (SVG) */
+html[data-theme="dark"] .hemi-n,html[data-theme="dark"] .dn-v{fill:#e9e9e9}
+html[data-theme="dark"] .iline .gl{stroke:#2c2c2c}
+html[data-theme="dark"] .iline .lv{fill:#cfcfcf}
+html[data-theme="dark"] .etbl th{border-bottom-color:#e9e9e9}
+
+/* Лого (цагаан дэвсгэртэй байх ёстой хэсэг) — бага зэрэг бүдгэрүүлнэ */
+html[data-theme="dark"] .partner .pl img,
+html[data-theme="dark"] .partner .lg{background:#f2f2f2}
+
+/* Зураг шөнө нүд гялбуулахгүй */
+html[data-theme="dark"] .media img,html[data-theme="dark"] .article .gallery img{filter:brightness(.92)}
+
+/* Гүйлгэх зураас */
+html[data-theme="dark"] ::-webkit-scrollbar{background:#121212}
+html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:#333;border-radius:6px}
+
+/* Өнгө солигдохдоо зөөлөн шилжинэ */
+html.theme-anim body,html.theme-anim body *{transition:background-color .3s,color .3s,border-color .3s!important}

@@ -83,3 +83,21 @@ assets/apple-touch-icon.png
 `AD_MS` — нэг сурталчилгаа харагдах хугацаа (одоо 6 секунд).
 
 Холбоо барих: 94222201 · development77779090@gmail.com
+
+## SEO ба Facebook preview
+
+- Нүүр хуудсанд Google, Facebook, X-д зориулсан бүрэн тагууд (`og:`, `twitter:`, schema.org) бий. Preview зураг: `assets/og-image.jpg` (1200×630).
+- Мэдээ бүр `https://enternews.mn/news/<id>/` гэсэн тусдаа хуудастай. Энэ хуудас Facebook-т мэдээний **зураг, гарчиг, товч агуулгатай** preview гаргаж, уншигчийг мэдээ рүү шууд шилжүүлнэ. Мэдээний хуудасны **f / 💬 / 𝕏 / ⧉** товчнууд энэ холбоосыг хуваалцана.
+- **Мэдээ нэмсэн бүрийн дараа** дараах тушаалыг ажиллуулж commit хийнэ:
+
+  ```
+  node scripts/build-seo.js
+  ```
+
+  Энэ нь `news/` хавтас болон `sitemap.xml`-ийг шинэчилнэ. Ажиллуулахаа мартсан ч холбоос эвдрэхгүй (`404.html` мэдээ рүү шилжүүлнэ), зөвхөн preview нь ерөнхий лого болж харагдана.
+- Google-д бүртгүүлэх: [Google Search Console](https://search.google.com/search-console) дээр `enternews.mn`-ийг нэмээд `https://enternews.mn/sitemap.xml`-ийг илгээнэ.
+- Facebook preview шалгах / шинэчлэх: [Sharing Debugger](https://developers.facebook.com/tools/debug/) дээр холбоосоо оруулаад **Scrape Again** дарна.
+
+## Шөнийн горим
+
+Цэсний мөрний ☾ / ☀ товчоор солигдоно. Анх ороход уншигчийн утас, компьютерийн тохиргоог дагана, дараа нь сонголтыг санана. Загвар нь `assets/dark.css` файлд байна.
